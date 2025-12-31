@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Llopes Imóveis</title>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+  --primary:#000000;
+  --accent:#000000;
+  --success:#00c61e;
+  --danger:#dc3545;
+  --bg:#f7f9fb;
+  --card:#ffffff;
+  --muted:#001848;
+  --shadow:0 10px 30px rgb(0, 0, 0);
+  --radius:12px;
+  --btn-padding:12px 14px;
+  --max-width:1200px;
+}
+/* =========================================================
+   RESET / GLOBAL
+========================================================= */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Nunito",system-ui;
+  background:var(--bg);
+  color:#000;
+}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* =========================================================
+   HEADER / MENU
+========================================================= */
+.header{
+  height:56px;
+  background:#2f86ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:sticky;
+  top:0;
+  z-index:200;
+  box-shadow:0 4px 14px rgba(2,12,40,.12);
+}
+
+
+/* ================================
+   LOGO CENTRO
+================================ */
+.brand-center{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand-center img{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  object-fit:contain;
+  image-rendering:-webkit-optimize-contrast;
+  image-rendering:crisp-edges;
+}
+
+.brand-center img{
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* ================================
+   MENU ESQUERDA
+================================ */
+.menu-toggle{
+  position:absolute;
+  left:18px;
+  font-size:34px;
+  cursor:pointer;
+  display:none;
+  user-select:none;
+}
+
+nav{
+  position:absolute;
+  left:18px;
+  display:flex;
+  gap:22px;
+}
+nav a{
+  text-decoration:none;
+  font-weight:700;
+  color:#ffffff;
+  transition:.2s;
+}
+nav a:hover{opacity:.7}
+
+/* ================================
+   MOBILE
+================================ */
+@media(max-width:768px){
+
+  /* Oculta o menu horizontal e mostra o botão */
+  .menu-toggle{
+    display:block;
+  }
+
+  nav{
+    display:none;
+    top:70px;
+    left:18px;
+    right:18px;
+    flex-direction:column;
+    background:#70acfa;
+    padding:14px;
+    border-radius:12px;
+    gap:16px;
+  }
+
+  nav.show{
+    display:flex;
+  }
+}
+/* HERO */
+.hero{
+  height:65vh;min-height:380px;
+  background:url("https://i.postimg.cc/ZRz0FLn4/Chat-GPT-Image-31-de-dez-de-2025-15-14-54.png") center/cover no-repeat;
+  position:relative
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:rgba(0,0,0,.55)
+}
+
+.hero-text{
+  position:absolute;top:40%;left:50%;
+  transform:translate(-50%,-50%);
+  color:#fff;text-align:center;z-index:2
+}
+.hero-text h2{font-size:28px;margin:0}
+.hero-text p{font-size:18px}
+
+/* FILTRO */
+.filter-wrapper{
+  position:absolute;bottom:50px;width:100%;
+  display:flex;justify-content:center
+}
+.filter-bar{
+  background:#fff;width:95%;max-width:1100px;
+  padding:18px;border-radius:16px;
+  display:flex;gap:10px;flex-wrap:wrap
+}
+.filter-bar select,.filter-bar input{
+  flex:1;min-width:160px;padding:12px;
+  border-radius:10px;border:1px solid #ccc
+}
+.filter-bar button{
+  padding:12px 26px;background:#032f69;color:#fff;
+  border:none;border-radius:10px;font-weight:800
+}
+
+/* GRID */
+main{max-width:1200px;margin:50px auto;padding:0 20px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.results{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.results{grid-template-columns:1fr}}
+
+/* CARD */
+.property-card{
+  background:#fff;border-radius:16px;
+  overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.08);
+  cursor:pointer;transition:.25s
+}
+.property-card:hover{transform:translateY(-6px)}
+
+.media-box{aspect-ratio:16/9;position:relative}
+.media-box img{width:100%;height:100%;object-fit:cover}
+
+.situacao{
+  position:absolute;top:12px;right:12px;
+  background:#b00000;color:#fff;
+  padding:6px 10px;border-radius:10px;
+  font-size:12px;font-weight:800
+}
+
+.dots{
+  position:absolute;bottom:10px;left:50%;
+  transform:translateX(-50%);display:flex;gap:6px
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,.6)
+}
+
+.card-body{padding:16px}
+.categoria{font-size:13px;font-weight:800;color:#1358b2}
+.card-body h4{margin:6px 0}
+.meta{font-size:13px;color:#556}
+
+.caracteristicas{
+  font-size:13px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.caracteristicas .item{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:4px 8px;
+  border-radius:8px;
+  font-weight:700;
+}
+
+/* Cores individuais */
+.caracteristicas .quarto{
+  background:#eef4ff;
+  color:#1358b2;
+}
+
+.caracteristicas .banho{
+  background:#e9f9f0;
+  color:#0a7a3c;
+}
+
+.caracteristicas .vaga{
+  background:#fff3e6;
+  color:#b35c00;
+}
+
+
+.card-bottom{
+  padding:12px 16px;border-top:1px solid #eee;
+  display:flex;justify-content:space-between
+}
+.price-box{
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+/* Preço */
+.price{
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--success);
+  white-space: nowrap; /* NÃO QUEBRA LINHA */
+}
+
+/* Mobile: centraliza */
+@media (max-width: 992px){
+  .price-box{
+    justify-content: center;
+  }
+}
+.ref-badge{
+  font-size:13px;font-weight:900;
+  background:#eef4ff;color:#032f69;
+  padding:4px 10px;border-radius:8px
+}
+
+/* FOOTER */
+.footer{
+  background:#0c44b3fc;color:#fff;
+  padding:40px 20px;margin-top:60px
+}
+.footer-container{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:40px
+}
+.footer-logo-creci img{
+  width:90px;height:90px;border-radius:50%;object-fit:cover
+}
+.footer-col h3{font-size:20px;margin-bottom:10px}
+.footer-col p{margin:4px 0;font-size:15px}
+
+.footer-btn{
+  display:inline-block;padding:10px 18px;
+  background:#0ece27;color:#fff;border-radius:6px;
+  font-weight:700;text-decoration:none
+}
+.footer-btn:hover{background:#050606}
+
+.footer-copy{
+  text-align:center;margin-top:35px;padding-top:15px;
+  border-top:1px solid #fff;font-size:14px;opacity:.7
+}
+
+@media(max-width:768px){
+  .footer-container{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <span class="material-icons-outlined menu-toggle" id="menuToggle">subject</span>
+
+  <div class="brand-center">
+    <img src="https://i.postimg.cc/7YGJgbYv/Whats-App-Image-2025-12-11-at-10-59-41.jpg">
+  </div>
+
+  <nav id="menu">
+    <a href="#">Início</a>
+    <a href="#">Imóveis</a>
+    <a href="#">Contato</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h2>O Imóvel dos Sonhos está Aqui!</h2>
+    <p>Encontre o imóvel ideal para você</p>
+  </div>
+
+  <div class="filter-wrapper">
+    <div class="filter-bar">
+      <select id="tipo">
+        <option value="">Venda ou Aluguel</option>
+        <option value="venda">Venda</option>
+        <option value="locacao">Locação</option>
+      </select>
+      <input id="cidade" placeholder="Cidade ou Bairro">
+      <select id="categoria">
+        <option value="">Tipo de imóvel</option>
+        <option value="casa">Casa</option>
+        <option value="apartamento">Apartamento</option>
+        <option value="terreno">Terreno</option>
+      </select>
+     <select id="faixaValor">
+  <option value="">Faixa de valor</option>
+
+  <!-- Até 100 mil -->
+  <option value="0-10000">até R$ 10 mil</option>
+  <option value="10000-50000">R$ 10 mil a R$ 50 mil</option>
+  <option value="50000-100000">R$ 50 mil a R$ 100 mil</option>
+
+  <!-- Até 500 mil -->
+  <option value="100000-200000">R$ 100 mil a R$ 200 mil</option>
+  <option value="200000-300000">R$ 200 mil a R$ 300 mil</option>
+  <option value="300000-400000">R$ 300 mil a R$ 400 mil</option>
+  <option value="400000-500000">R$ 400 mil a R$ 500 mil</option>
+
+  <!-- Até 1 milhão -->
+  <option value="500000-750000">R$ 500 mil a R$ 750 mil</option>
+  <option value="750000-1000000">R$ 750 mil a R$ 1 milhão</option>
+
+  <!-- Até 5 milhões -->
+  <option value="1000000-2000000">R$ 1 milhão a R$ 2 milhões</option>
+  <option value="2000000-3000000">R$ 2 milhões a R$ 3 milhões</option>
+  <option value="3000000-5000000">R$ 3 milhões a R$ 5 milhões</option>
+
+  <!-- Até 10 milhões -->
+  <option value="5000000-7000000">R$ 5 milhões a R$ 7 milhões</option>
+  <option value="7000000-10000000">R$ 7 milhões a R$ 10 milhões</option>
+
+  <!-- Acima -->
+  <option value="10000000-999999999">Acima de R$ 10 milhões</option>
+</select>
+      <button id="btnApply">Aplicar Filtros</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <strong>
+    <span id="countTotal">0</span> imóveis encontrados
+  </strong>
+
+  <div id="results" class="results"></div>
+</main>
+
+ 
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-logo-creci">
+      <img src="https://i.postimg.cc/qvxYN53W/Chat-GPT-Image-11-de-dez-de-2025-23-59-09.png">
+    </div>
+
+    <div class="footer-col">
+      <h3>Contato</h3>
+      <p><strong>Lopes Corretor</strong></p>
+      <p>(73) 99984-1361</p>
+      <p>Email: lopes2lidorio@gmail.com</p>
+      <p><strong>Wellinton Lopes</strong></p>
+      <p>(73) 98165-4001</p>
+      <p>Atendimento: 8:30h às 17:30h</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Fale conosco</h3>
+      <a href="https://wa.me/5573999841361" class="footer-btn" target="_blank">Enviar Mensagem</a>
+    </div>
+
+  </div>
+
+  <div class="footer-copy">
+    © <span id="ano"></span> LLOPES CORRETOR — Todos os direitos reservados
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+/* ===============================
+   FIREBASE
+================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyCyk84DAxEU146zRampCP-wtzjQodTfCpk",
+  authDomain: "lopes-corretor-2160b.firebaseapp.com",
+  projectId: "lopes-corretor-2160b",
+  storageBucket: "lopes-corretor-2160b.firebasestorage.app",
+  messagingSenderId: "1024463686580",
+  appId: "1:1024463686580:web:9a4a34d18c91186fa6c0e1"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+signInAnonymously(auth).catch(() => {});
+
+/* ===============================
+   ELEMENTOS
+================================ */
+const resultsEl  = document.getElementById("results");
+const countTotal = document.getElementById("countTotal");
+
+const btnApply   = document.getElementById("btnApply");
+const tipo       = document.getElementById("tipo");
+const cidade     = document.getElementById("cidade");
+const categoria  = document.getElementById("categoria");
+const faixaValor = document.getElementById("faixaValor");
+
+let loaded = [];
+
+/* ===============================
+   HELPERS
+================================ */
+const money = v =>
+  v ? "R$ " + Number(v).toLocaleString("pt-BR") : "Sob consulta";
+
+const getFoto = i =>
+  (i.fotos && i.fotos[0]) || i.fotoPrincipal || "https://via.placeholder.com/900x600";
+/* ===============================
+   NAVEGAR PARA DETALHES
+================================ */
+function openDetalhes(id){
+  window.location.href = `detalhes.html?id=${encodeURIComponent(id)}`;
+}
+
+/* ===============================
+   RENDERIZAÇÃO DOS CARDS
+================================ */
+function render(items){
+  resultsEl.innerHTML = "";
+  countTotal.textContent = items.length;
+
+  if (!items.length) {
+    resultsEl.innerHTML = "<p>Nenhum imóvel encontrado.</p>";
+    return;
+  }
+
+  items.forEach(it => {
+    const card = document.createElement("div");
+    card.className = "property-card";
+card.onclick = () => openDetalhes(it.id);
+    card.innerHTML = `
+      <div class="media-box">
+        <img src="${getFoto(it)}">
+        ${it.tipo ? `<div class="situacao">${it.tipo}</div>` : ""}
+      </div>
+
+      <div class="card-body">
+        <span class="categoria">${it.categoria || ""}</span>
+        <h4>${it.titulo || "Imóvel"}</h4>
+     <div class="meta">${it.endereco || it.bairro || it.cidade || ""}</div>
+
+<div class="caracteristicas">
+  <span class="item quarto">🛏 ${it.quartos || 0}</span>
+  <span class="item banho">🛁 ${it.banheiros || 0}</span>
+  <span class="item vaga">🚗 ${it.vagas || 0}</span>
+</div>
+      <div class="card-bottom">
+        <span class="ref-badge">REF: ${it.ref || it.id}</span>
+        <div class="price">${money(it.preco)}</div>
+      </div>
+    `;
+
+    resultsEl.appendChild(card);
+  });
+}
+
+async function carregar(){
+  const q = query(collection(db, "imoveis"));
+  const snap = await getDocs(q);
+
+  loaded = snap.docs.map(d => ({
+    id: d.id,
+    ...d.data()
+  })).reverse();
+
+  render(loaded);
+}
+
+
+
+
+  btnApply.onclick = () => {
+
+  if (
+    !tipo.value &&
+    !cidade.value &&
+    !categoria.value &&
+    !faixaValor.value
+  ) {
+    render(loaded);
+    return;
+  }
+
+  let filtered = [...loaded];
+
+  function normalizar(txt) {
+    return (txt || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  // Venda ou Locação
+  if (tipo.value) {
+    filtered = filtered.filter(i =>
+      normalizar(i.tipo) === normalizar(tipo.value)
+    );
+  }
+
+  // Cidade ou Bairro
+  if (cidade.value) {
+    const termo = cidade.value.toLowerCase();
+    filtered = filtered.filter(i =>
+      (i.cidade || "").toLowerCase().includes(termo) ||
+      (i.titulo || "").toLowerCase().includes(termo)
+    );
+  }
+
+  // Tipo de imóvel
+  if (categoria.value) {
+    filtered = filtered.filter(i =>
+      (i.tipoImovel || "").toLowerCase() === categoria.value
+    );
+  }
+
+  // Faixa de valor
+  if (faixaValor.value) {
+    const [min, max] = faixaValor.value.split("-").map(Number);
+    filtered = filtered.filter(i =>
+      Number(i.preco) >= min && Number(i.preco) <= max
+    );
+  }
+
+    render(filtered);
+};
+
+carregar();
+
+}); // <-- FECHA o document.addEventListener
+</script>
+</body>
+</html>
+
